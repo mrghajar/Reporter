@@ -1,0 +1,32 @@
+{% extends 'reports/base.html' %}
+{% block title %}ورود | گزارش‌ساز{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-aside">
+    <div class="aside-kicker"><span class="status-dot"></span> سامانه گزارش‌گیری</div>
+    <div class="login-art"><div class="chart-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="chart-line"></div><div class="chart-point point-one"></div><div class="chart-point point-two"></div><div class="chart-point point-three"></div></div>
+    <div class="aside-copy"><p class="eyebrow">INSIGHT / 01</p><h1>داده‌ها را<br>به تصمیم تبدیل کنید.</h1><p>گزارش‌های سازمانی، در یک نقطه‌ی امن و متمرکز.</p></div>
+    <span class="aside-foot">REPORTING WORKSPACE</span>
+  </div>
+  <div class="login-main">
+    <div class="login-box">
+      <div class="login-symbol"><i class="bi bi-person-lock"></i></div>
+      <p class="eyebrow">خوش آمدید</p>
+      <h2>ورود به حساب</h2>
+      <p class="muted-copy">برای مشاهده گزارش‌های در دسترس وارد شوید.</p>
+      <form method="post" class="login-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">نام کاربری یا گذرواژه صحیح نیست.</div>{% endif %}
+        <label for="id_username" class="form-label">نام کاربری</label>
+        <input type="text" name="username" id="id_username" class="form-control" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}">
+        <label for="id_password" class="form-label mt-3">گذرواژه</label>
+        <input type="password" name="password" id="id_password" class="form-control" autocomplete="current-password" required>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary w-100 login-submit" type="submit">ورود <i class="bi bi-arrow-left"></i></button>
+      </form>
+      <p class="login-note"><i class="bi bi-shield-lock"></i> دسترسی شما بر اساس نقش سازمانی تعیین می‌شود.</p>
+    </div>
+    <div class="login-footer">گزارش‌ساز <span>نسخه‌ی سازمانی</span></div>
+  </div>
+</section>
+{% endblock %}

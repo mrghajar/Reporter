@@ -1,0 +1,27 @@
+{% extends 'reports/base.html' %}
+{% block title %}گزارش‌های من | گزارش‌ساز{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">فضای کاری</p><h1>گزارش‌های من</h1><p class="muted-copy">گزارش‌های مجاز برای حساب شما</p></div>
+  <div class="heading-mark"><i class="bi bi-file-earmark-bar-graph"></i></div>
+</div>
+{% regroup reports by folder as report_groups %}
+{% if report_groups %}
+  {% for group in report_groups %}
+  <section class="report-section">
+    <div class="section-heading"><div><span class="section-index">{{ forloop.counter|stringformat:'02d' }}</span><h2>{{ group.grouper.name }}</h2></div><span class="section-count">{{ group.list|length }} گزارش</span></div>
+    <div class="report-list">
+      {% for report in group.list %}
+      <a class="report-row" href="{% url 'reports:run_report' report.id %}">
+        <span class="report-icon"><i class="bi bi-file-earmark-spreadsheet"></i></span>
+        <span class="report-info"><strong>{{ report.name }}</strong><small>{{ report.description|default:'گزارش سازمانی' }}</small></span>
+        <span class="report-open">باز کردن <i class="bi bi-arrow-left"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+{% else %}
+  <div class="empty-state"><span><i class="bi bi-folder2-open"></i></span><h2>گزارشی در دسترس نیست</h2><p>برای دریافت دسترسی با مدیر سامانه تماس بگیرید.</p></div>
+{% endif %}
+{% endblock %}

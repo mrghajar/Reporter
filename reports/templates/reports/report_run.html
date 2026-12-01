@@ -1,0 +1,35 @@
+{% extends 'reports/base.html' %}
+{% block title %}{{ report.name }} | گزارش‌ساز{% endblock %}
+{% block content %}
+<div class="breadcrumb-line"><a href="{% url 'reports:consumer_home' %}">گزارش‌های من</a><i class="bi bi-chevron-left"></i><span>{{ report.folder.name }}</span></div>
+<div class="page-heading report-heading">
+  <div><p class="eyebrow">{{ report.folder.name }}</p><h1>{{ report.name }}</h1>{% if report.description %}<p class="muted-copy">{{ report.description }}</p>{% endif %}</div>
+  <div class="heading-mark"><i class="bi bi-graph-up-arrow"></i></div>
+</div>
+<section class="parameter-section">
+  <div class="section-heading"><div><span class="section-index"><i class="bi bi-sliders"></i></span><h2>پارامترهای گزارش</h2></div><span class="required-note"><span>*</span> الزامی</span></div>
+  <form method="post" class="parameter-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="parameter-grid">
+      {% for field in form %}
+      <div class="parameter-field {% if field.field.widget.input_type == 'radio' %}parameter-radio{% endif %}">
+        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}{% if field.field.required %}<span class="required-star">*</span>{% endif %}</label>
+        {{ field }}
+        {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="parameter-actions"><span class="muted-copy"><i class="bi bi-info-circle"></i> مقادیر ورودی فقط برای همین اجرا استفاده می‌شوند.</span><button class="btn btn-primary run-button" type="submit"><i class="bi bi-play-fill"></i> اجرا</button></div>
+  </form>
+</section>
+{% if results != None %}
+<section class="results-section">
+  <div class="section-heading"><div><span class="section-index"><i class="bi bi-table"></i></span><h2>نتیجه گزارش</h2></div><span class="result-count">{{ results|length }} ردیف</span></div>
+  {% if results %}
+  <div class="table-responsive result-table-wrap"><table class="table result-table"><thead><tr>{% for column in output_columns %}<th>{{ column.label }}</th>{% endfor %}</tr></thead><tbody>{% for row in results %}<tr>{% for value in row %}<td>{{ value|default_if_none:'—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty-result"><i class="bi bi-search"></i> نتیجه‌ای برای این ورودی‌ها پیدا نشد.</div>{% endif %}
+  {% if truncated %}<p class="truncated-note"><i class="bi bi-exclamation-circle"></i> نمایش به ۵۰۰ ردیف محدود شده است.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

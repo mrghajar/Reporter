@@ -1,0 +1,25 @@
+{% extends 'reports/base.html' %}
+{% block title %}مدیریت سامانه | گزارش‌ساز{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">کنسول مدیریت</p><h1>مدیریت سامانه</h1><p class="muted-copy">کاربران، دسترسی‌ها و تعریف گزارش‌ها</p></div>
+  <a class="btn btn-primary admin-primary-action" href="{% url 'admin:index' %}"><i class="bi bi-gear"></i> پنل مدیریت</a>
+</div>
+<div class="admin-metrics">
+  <div class="metric"><span class="metric-icon metric-teal"><i class="bi bi-people"></i></span><div><span>کاربران</span><strong>{{ counts.users }}</strong></div></div>
+  <div class="metric"><span class="metric-icon metric-coral"><i class="bi bi-file-earmark-bar-graph"></i></span><div><span>گزارش‌ها</span><strong>{{ counts.reports }}</strong></div></div>
+  <div class="metric"><span class="metric-icon metric-gold"><i class="bi bi-folder2"></i></span><div><span>پوشه‌ها</span><strong>{{ counts.folders }}</strong></div></div>
+  <div class="metric"><span class="metric-icon metric-blue"><i class="bi bi-person-gear"></i></span><div><span>نقش‌ها</span><strong>{{ counts.roles }}</strong></div></div>
+</div>
+<section class="admin-section">
+  <div class="section-heading"><div><span class="section-index"><i class="bi bi-grid"></i></span><h2>مدیریت منابع</h2></div><a class="admin-text-link" href="{% url 'admin:index' %}">همه بخش‌ها <i class="bi bi-arrow-left"></i></a></div>
+  <div class="admin-links">
+    <a href="{% url 'admin:auth_user_changelist' %}"><i class="bi bi-person-lines-fill"></i><span><strong>کاربران</strong><small>ساخت حساب و تخصیص نقش</small></span><i class="bi bi-chevron-left"></i></a>
+    <a href="{% url 'admin:reports_role_changelist' %}"><i class="bi bi-shield-check"></i><span><strong>نقش‌ها و دسترسی</strong><small>تعیین گزارش‌های مجاز هر نقش</small></span><i class="bi bi-chevron-left"></i></a>
+    <a href="{% url 'admin:reports_report_changelist' %}"><i class="bi bi-file-earmark-code"></i><span><strong>گزارش‌ها</strong><small>SQL، ورودی‌ها و ستون‌های خروجی</small></span><i class="bi bi-chevron-left"></i></a>
+    <a href="{% url 'admin:reports_dataconnection_changelist' %}"><i class="bi bi-hdd-network"></i><span><strong>اتصال دیتابیس</strong><small>مدیریت منابع داده</small></span><i class="bi bi-chevron-left"></i></a>
+    <a href="{% url 'admin:reports_reportfolder_changelist' %}"><i class="bi bi-folder2-open"></i><span><strong>پوشه‌های گزارش</strong><small>دسته‌بندی گزارش‌ها</small></span><i class="bi bi-chevron-left"></i></a>
+  </div>
+</section>
+<div class="admin-note"><i class="bi bi-info-circle"></i><span>ویرایش و حذف اطلاعات در پنل مدیریت Django انجام می‌شود.</span></div>
+{% endblock %}
